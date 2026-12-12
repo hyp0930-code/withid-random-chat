@@ -58,7 +58,19 @@ async function enterChat(id,otherId,profile){
   show("chat"); $("messages").innerHTML="";
   const {data}=await supabase.from("withid_messages").select("id,sender_id,body,created_at").eq("chat_id",chatId).order("created_at");
   (data||[]).forEach(addMessage);
-  chatChannel=supabase.channel("chat-"+chatId).on("postgres_changes",{event:"INSERT",schema:"public",table:"withid_messages",filter:`chat_id=eq.${chatId}`},payload=>addMessage(payload.new)).subscribe();
+  chatChannel=supabase.channel("chat-"+chatId)
+.on("postgres_changes",{
+  event:"INSERT",
+  schema:"public",
+  table:"withid_messages",
+  filter:`chat_id=eq.${chatId}`
+},payload=>{
+  console.log("새 메시지 수신:",payload.new);
+  addMessage(payload.new);
+})
+.subscribe(status=>{
+  console.log("채팅 구독 상태:",status);
+});
 }
 function addMessage(m){
   if($(`msg-${m.id}`))return;
