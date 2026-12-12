@@ -1,8 +1,8 @@
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
 // 1) Supabase 프로젝트를 만든 뒤 아래 두 값을 입력하세요.
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://rbmlmkorvxdedfiufeyh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_mINRrQSjANXw6vDezHUCpQ_5Q2UStfm";
 
 const $ = (id) => document.getElementById(id);
 const screens = ["setup","searching","chat"];
