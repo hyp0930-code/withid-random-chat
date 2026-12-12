@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7eaf1" />
+  <title>WITHID · 위딧 랜덤채팅</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <a class="brand" href="#"><span class="brand-mark">W</span><span>WITHID</span></a>
+      <span class="pill">IDID FAN CHAT</span>
+    </header>
+
+    <section id="setup" class="panel">
+      <div class="eyebrow">ONLY FOR IDID FANS</div>
+      <h1>덕질 친구,<br><em>랜덤으로 만나기.</em></h1>
+      <p class="sub">아이딧을 좋아하는 팬과 익명으로 1:1 대화해요.</p>
+      <div class="field">
+        <label for="nickname">채팅 닉네임</label>
+        <input id="nickname" maxlength="16" placeholder="예: 딧둥이123" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="bias">최애</label>
+        <input id="bias" maxlength="30" placeholder="멤버 이름 또는 '전체'" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="second">차애 <small>선택</small></label>
+        <input id="second" maxlength="30" placeholder="편하게 입력해 주세요" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="ship">최애 조합 <small>선택</small></label>
+        <input id="ship" maxlength="40" placeholder="원하는 경우에만 입력" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="avoid">대화에서 피하고 싶은 주제 <small>선택</small></label>
+        <input id="avoid" maxlength="80" placeholder="예: 특정 조합 이야기" autocomplete="off" />
+      </div>
+      <label class="consent"><input type="checkbox" id="agree" /> <span>실명·학교·연락처·계정 등 개인정보를 공유하지 않고, 불편한 대화는 신고하거나 종료하겠습니다.</span></label>
+      <button id="start" class="primary">랜덤채팅 시작하기 <span>↗</span></button>
+      <p id="setupError" class="error" role="alert"></p>
+      <p class="fine">로그인 없이 이용 · 닉네임은 임시로 사용돼요</p>
+    </section>
+
+    <section id="searching" class="panel center hidden">
+      <div class="loader"></div>
+      <div class="eyebrow">FINDING A FAN</div>
+      <h2>같이 덕질할 친구를<br><em>찾고 있어요.</em></h2>
+      <p class="sub">상대가 연결되면 채팅이 시작돼요.</p>
+      <button id="cancel" class="secondary">매칭 취소</button>
+      <p id="searchError" class="error" role="alert"></p>
+    </section>
+
+    <section id="chat" class="panel chat-panel hidden">
+      <div class="chat-head">
+        <div><div class="eyebrow">CONNECTED WITH</div><h2 id="partnerName">익명의 아이딧</h2></div>
+        <span class="online"><i></i> 연결됨</span>
+      </div>
+      <div id="partnerProfile" class="profile"></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <form id="sendForm" class="send">
+        <input id="messageInput" maxlength="500" placeholder="메시지를 입력하세요" autocomplete="off" />
+        <button class="primary send-btn" type="submit">전송</button>
+      </form>
+      <div class="chat-actions">
+        <button id="report" class="text-btn">신고</button>
+        <button id="block" class="text-btn">차단</button>
+        <button id="newMatch" class="text-btn">새 상대 찾기</button>
+        <button id="end" class="text-btn danger">대화 종료</button>
+      </div>
+      <p class="fine">개인정보나 다른 SNS 계정을 공유하지 마세요. 상대가 보낸 링크는 신중하게 확인하세요.</p>
+    </section>
+
+    <footer>WITHID · 팬끼리 안전하게 이야기해요</footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
