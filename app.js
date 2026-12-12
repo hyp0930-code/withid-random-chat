@@ -71,7 +71,7 @@ async function sendMessage(e){
   e.preventDefault();const body=$("messageInput").value.trim();if(!body||!chatId)return;
   $("messageInput").value="";
   const {error}=await supabase.from("withid_messages").insert({chat_id:chatId,sender_id:userId,body});
-  if(error)setError("searchError","메시지를 보내지 못했어요. 대화를 종료하고 다시 연결해 주세요.");
+  if(error)setError("searchError", "전송 오류: " + error.message);;
 }
 async function leaveChat(action="end"){
   if(!chatId)return;
